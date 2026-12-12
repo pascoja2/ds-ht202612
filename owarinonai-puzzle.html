@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>終わりのないパズル | 笹塚 大吉 Soundscapes</title>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       ベース設定 & リセット
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0b0f19;
+      background-image: radial-gradient(circle at 50% 0%, #17233c 0%, #0b0f19 68%);
+      color: #f1f5f9;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ==========================================================================
+       レイアウトコンテナ
+       ========================================================================== */
+    .lp-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 18px 68px;
+    }
+
+    /* ==========================================================================
+       1. 埋め込みプレイヤー（<!-- embed player -->）セクション
+       ========================================================================== */
+    .player-card {
+      background: linear-gradient(180deg, #161c2b 0%, #0f131d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .player-card iframe {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      display: block;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==========================================================================
+       2. ライナーノーツ（楽曲解説）セクション
+       ========================================================================== */
+    .liner-notes-card {
+      background: linear-gradient(180deg, rgba(22, 29, 46, 0.9) 0%, rgba(15, 20, 34, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-left: 3px solid #38bdf8;
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    .liner-notes-body {
+      font-size: 0.95rem;
+      color: #dbe4f0;
+      line-height: 1.95;
+      letter-spacing: 0.02em;
+    }
+
+    .liner-notes-body p + p {
+      margin-top: 12px;
+    }
+
+    /* ==========================================================================
+       4. Credits & Lyrics セクション
+       ========================================================================== */
+    .details-card {
+      background-color: #131824;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    .section-block + .section-block {
+      margin-top: 28px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .section-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #7dd3fc;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .credits-text {
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      letter-spacing: 0.03em;
+    }
+
+    /* 歌詞レイアウト（各連ごとに読みやすく整理） */
+    .lyrics-container {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      font-size: 0.96rem;
+      color: #f1f5f9;
+      line-height: 1.95;
+      letter-spacing: 0.03em;
+    }
+
+    .lyrics-stanza {
+      padding-left: 2px;
+    }
+
+    /* ==========================================================================
+       5. ポータルサイトへの誘導バナー（「■よろしければこちらもどうぞ...」）
+       ========================================================================== */
+    .portal-cta-box {
+      margin-top: 8px;
+    }
+
+    .portal-cta-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 26px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #162238 0%, #1d2d4a 100%);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #f8fafc;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .portal-cta-link:hover {
+      transform: translateY(-2px);
+      border-color: rgba(125, 211, 252, 0.7);
+      background: linear-gradient(135deg, #1b2a46 0%, #23385c 100%);
+      box-shadow: 0 12px 28px rgba(14, 165, 233, 0.18);
+    }
+
+    .portal-cta-label {
+      font-size: 0.82rem;
+      color: #7dd3fc;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .portal-cta-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+
+    .portal-cta-arrow {
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #bae6fd;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      background-color: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+    }
+
+    /* フッター */
+    .lp-footer {
+      margin-top: 44px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+
+    /* ==========================================================================
+       レスポンシブ対応（スマートフォン・タブレット）
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .lp-wrapper {
+        padding-top: 20px;
+      }
+
+      .player-card {
+        padding: 16px;
+      }
+
+      .liner-notes-card {
+        padding: 20px;
+      }
+
+      .liner-notes-body {
+        font-size: 0.9rem;
+        line-height: 1.85;
+      }
+
+      .details-card {
+        padding: 22px 20px;
+      }
+
+      .lyrics-container {
+        font-size: 0.91rem;
+        line-height: 1.9;
+      }
+
+      .portal-cta-link {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 20px;
+      }
+
+      .portal-cta-arrow {
+        align-self: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="lp-wrapper">
+
+    <!-- ========================================================================
+         1. 埋め込みプレイヤーエリア
+         ======================================================================== -->
+    <section class="player-card" aria-label="楽曲プレイヤー">
+      <!-- embed player -->
+      <iframe scrolling="no" style="border: 0; border-radius: 10px;" id="hearthis_at_track_6434726" width="100%" height="150" src="https://app.hearthis.at/embed/6434726/transparent_black/?secret=R7p&style=2&block_size=2&block_space=1&background=1&waveform=0&cover=0" allow="autoplay; web-share; clipboard-write"><p>Listen to <a href="https://hearthis.at/eiichi-tashiro-6m/07eeeeeeeee/" target="_blank">終わりのないパズル</a> <span>by</span> <a href="https://hearthis.at/eiichi-tashiro-6m/" target="_blank">笹塚 大吉</a> <span>on</span> <a href="https://hearthis.at/" target="_blank">hearthis.at</a></p></iframe>
+    </section>
+
+    <!-- ========================================================================
+         2. 楽曲ライナーノーツ（解説文）
+         ======================================================================== -->
+    <section class="liner-notes-card" aria-label="楽曲解説">
+      <div class="liner-notes-body">
+        <p>自分自身に向けた、半分強がりで、半分は励ましのような歌です。これまでに作った曲の中でも、ここまで内省的な歌詞を書いたのはこの1曲だけかもしれません。何がきっかけで生まれたのかは、もう忘れてしまいましたが。</p>
+        <p>コード進行も曲構成もごくシンプルなので、作った当時はあまり聴き返すことがありませんでした。それでも歌詞が気に入っていたおかげで、手元に残っていたのだと思います。その後、人生の節々でこの言葉を振り返る場面が何度かあり、20代の頃の思いをこうして形にしておいて本当によかったと今では思っています。</p>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         4. Credits & Lyrics
+         ======================================================================== -->
+    <main class="details-card">
+
+      <!-- ■ Credits -->
+      <section class="section-block" aria-labelledby="heading-credits">
+        <h2 id="heading-credits" class="section-heading">■ Credits</h2>
+        <p class="credits-text">Vocals：音魂屋（UTAU）</p>
+      </section>
+
+      <!-- ■ Lyrics -->
+      <section class="section-block" aria-labelledby="heading-lyrics">
+        <h2 id="heading-lyrics" class="section-heading">■ Lyrics</h2>
+
+        <div class="lyrics-container">
+          <div class="lyrics-stanza">
+            寄りどころもなく　赴くまま　歩いてきた<br>
+            昨日までの　道のりに　悔いはないけれど<br>
+            過去のことより　未知の明日を　見つめていたい　いつだって
+          </div>
+
+          <div class="lyrics-stanza">
+            終わりのない　パズルの　行方求めて<br>
+            足跡を残してく　もう二度と　戻れはしないさ
+          </div>
+
+          <div class="lyrics-stanza">
+            この世界の　どこかに息づく　この祈りを<br>
+            言葉でなく　確かな何かで　伝えていく<br>
+            歩いてきた　道のり出会った　人の胸に<br>
+            欠片でいい　ほんのわずかでも　届くように
+          </div>
+
+          <div class="lyrics-stanza">
+            誰もが一度は　傷つき倒れ　泥にまみれて<br>
+            悶えた夜を　過ごしてた<br>
+            弱音を吐いても　言い訳だけは　したくはないさ<br>
+            誇りひとつを　糧にして
+          </div>
+
+          <div class="lyrics-stanza">
+            誰もその行く先を　示すことなく<br>
+            思う通り歩いてく　それでも　ひとりじゃないのさ
+          </div>
+
+          <div class="lyrics-stanza">
+            この世界の　どこかに息づく　この祈りを<br>
+            言葉でなく　確かな何かで　伝えていく<br>
+            歩いてきた　道のり出会った　人の胸に<br>
+            欠片でいい　ほんのわずかでも　届くように
+          </div>
+
+          <div class="lyrics-stanza">
+            握りしめた　涙の雫を　振り払って<br>
+            今日も明日（あす）も　新たな扉を　開いていく<br>
+            その向こうに　広がる大空　この翼で<br>
+            思いのまま　駆け抜けていこう　力強く
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========================================================================
+         5. メインポータルへの誘導リンク
+         ======================================================================== -->
+    <aside class="portal-cta-box" aria-label="音楽配信ポータルへのリンク">
+      <!-- ★ href="index.html" はポータルサイトのURL（例: https://streaming-ht2621.pages.dev/ など）に合わせて変更してください -->
+      <a href="index.html" class="portal-cta-link">
+        <div>
+          <p class="portal-cta-label">■ よろしければこちらもどうぞ</p>
+          <p class="portal-cta-title">笹塚 大吉 Soundscapes</p>
+        </div>
+        <span class="portal-cta-arrow">他の楽曲も聴く →</span>
+      </a>
+    </aside>
+
+    <!-- フッター -->
+    <footer class="lp-footer">
+      <p>&copy; Daikichi Sasazuka Soundscapes. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>

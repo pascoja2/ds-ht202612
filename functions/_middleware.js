@@ -1,26 +1,23 @@
 export async function onRequest(context) {
-  // š 1. ‚±‚±‚ÉŒÅ’èƒpƒXƒ[ƒh‚ğİ’è‚µ‚Ä‚­‚¾‚³‚¢
-  const PASSWORD = "guest4649";
-  // š 2. ”FØÏ‚İ‚Æ‚İ‚È‚·‡Œ¾—ti”CˆÓ‚Ì‰p”š‚É•ÏX‚µ‚Ä‚­‚¾‚³‚¢j
-  const COOKIE_TOKEN = "auth_kotonoha_a0244";
+  // â˜… 1. ã“ã“ã«å›ºå®šãƒ‘ã‚¹ãƒ¯ãƒ¼ãƒ‰ã‚’è¨­å®šã—ã¦ãã ã•ã„
+  const PASSWORD = "your-password-1234";
+  // â˜… 2. èªè¨¼æ¸ˆã¿ã¨ã¿ãªã™åˆè¨€è‘‰ï¼ˆä»»æ„ã®è‹±æ•°å­—ã«å¤‰æ›´ã—ã¦ãã ã•ã„ï¼‰
+  const COOKIE_TOKEN = "auth_verified_token_9876";
 
   const request = context.request;
   const cookieHeader = request.headers.get("Cookie") || "";
 
-  // ‚·‚Å‚ÉƒƒOƒCƒ“Ï‚İi³‚µ‚¢Cookie‚ğ‚Á‚Ä‚¢‚éjê‡‚Í‚»‚Ì‚Ü‚Üƒy[ƒW‚ğ•\¦
   if (cookieHeader.includes(`site_auth=${COOKIE_TOKEN}`)) {
     return await context.next();
   }
 
   let errorMessage = "";
 
-  // ƒpƒXƒ[ƒh‚ª‘—MiPOSTj‚³‚ê‚½‚Æ‚«‚Ì”»’èˆ—
   if (request.method === "POST") {
     const formData = await request.formData();
     const inputPassword = formData.get("password");
 
     if (inputPassword === PASSWORD) {
-      // ƒpƒXƒ[ƒhˆê’vFCookie‚ğƒZƒbƒg‚µ‚ÄŒ³‚Ìƒy[ƒW‚ÖƒŠƒ_ƒCƒŒƒNƒgi7“úŠÔ—LŒøj
       return new Response(null, {
         status: 302,
         headers: {
@@ -29,18 +26,17 @@ export async function onRequest(context) {
         },
       });
     } else {
-      errorMessage = "ƒpƒXƒ[ƒh‚ª³‚µ‚­‚ ‚è‚Ü‚¹‚ñB";
+      errorMessage = "ãƒ‘ã‚¹ãƒ¯ãƒ¼ãƒ‰ãŒæ­£ã—ãã‚ã‚Šã¾ã›ã‚“ã€‚";
     }
   }
 
-  // –¢”FØ‚É•\¦‚·‚éHTMLƒƒOƒCƒ“‰æ–Êiƒ_[ƒNƒe[ƒ}j
   const html = `<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>ŒÀ’èŒöŠJƒy[ƒW - ƒpƒXƒ[ƒh”FØ</title>
+  <title>é™å®šå…¬é–‹ãƒšãƒ¼ã‚¸ - ãƒ‘ã‚¹ãƒ¯ãƒ¼ãƒ‰èªè¨¼</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -113,12 +109,12 @@ export async function onRequest(context) {
 </head>
 <body>
   <div class="login-card">
-    <h1>ŒÀ’èŒöŠJƒMƒƒƒ‰ƒŠ[</h1>
-    <p class="desc">‰{——‚·‚é‚É‚ÍƒpƒXƒ[ƒh‚ğ“ü—Í‚µ‚Ä‚­‚¾‚³‚¢B</p>
+    <h1>é™å®šå…¬é–‹ã‚®ãƒ£ãƒ©ãƒªãƒ¼</h1>
+    <p class="desc">é–²è¦§ã™ã‚‹ã«ã¯ãƒ‘ã‚¹ãƒ¯ãƒ¼ãƒ‰ã‚’å…¥åŠ›ã—ã¦ãã ã•ã„ã€‚</p>
     ${errorMessage ? `<div class="error">${errorMessage}</div>` : ""}
     <form method="POST">
-      <input type="password" name="password" placeholder="ƒpƒXƒ[ƒh‚ğ“ü—Í" required autofocus>
-      <button type="submit">“üº‚·‚é</button>
+      <input type="password" name="password" placeholder="ãƒ‘ã‚¹ãƒ¯ãƒ¼ãƒ‰ã‚’å…¥åŠ›" required autofocus>
+      <button type="submit">å…¥å®¤ã™ã‚‹</button>
     </form>
   </div>
 </body>

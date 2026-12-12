@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>笹塚 大吉 ギャラリー | 音楽配信ポータル</title>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       ベース設定 & リセット
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0b0f19;
+      background-image: radial-gradient(circle at 50% 0%, #162036 0%, #0b0f19 65%);
+      color: #f1f5f9;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ==========================================================================
+       レイアウトコンテナ
+       ========================================================================== */
+    .portal-wrapper {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* ==========================================================================
+       アーティスト・ヘッダー（水面背景 + アバター + タイトル）
+       ========================================================================== */
+    .hero-header {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #073b6c 0%, #0f68a9 50%, #1d9bf0 100%);
+      box-shadow: 0 10px 25px -5px rgba(7, 59, 108, 0.25);
+      margin-bottom: 24px;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* 背景画像（water-bg.jpg が同階層にあれば表示、なければ水面グラデーション） */
+    .hero-bg-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.85;
+      z-index: 1;
+    }
+
+    /* 視認性向上のためのオーバーレイ */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(6, 36, 68, 0.72) 0%, rgba(10, 62, 114, 0.35) 60%, rgba(10, 62, 114, 0.15) 100%);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 28px 36px;
+      width: 100%;
+    }
+
+    /* 円形アバター枠 */
+    .artist-avatar-wrap {
+      flex-shrink: 0;
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .artist-avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #cbd5e1;
+    }
+
+    /* ギャラリータイトル */
+    .hero-title-group {
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-subtitle {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #bae6fd;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+    }
+
+    /* ==========================================================================
+       クイックジャンプ目次ナビゲーション（純粋CSS・アンカーリンク）
+       ========================================================================== */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+      padding: 14px 16px;
+      background-color: rgba(19, 24, 36, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+    }
+
+    .quick-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #e2e8f0;
+      background-color: #1a2234;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .quick-nav-link:hover {
+      background-color: #253048;
+      border-color: rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .quick-nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       アルバム（セット）一覧セクション
+       ========================================================================== */
+    .albums-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* 各アルバムカード */
+    .album-card {
+      background-color: #131824;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      scroll-margin-top: 24px;
+    }
+    /* 3. Sinfonia（白抜き文字・視認性確保のため暗めのオーバーレイ＆シャドウを強化） */
+    .theme-sinfonia .album-banner {
+      background: linear-gradient(110deg, #e0f2fe 0%, #bae6fd 50%, #e0e7ff 100%);
+    }
+    .theme-sinfonia .album-banner-overlay {
+      background: linear-gradient(90deg, rgba(10, 20, 42, 0.52) 0%, rgba(15, 28, 56, 0.24) 65%, rgba(15, 28, 56, 0.06) 100%);
+    }
+    .theme-sinfonia .album-title,
+    .theme-sinfonia .album-desc {
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+
+    /* アルバム上部の横長バナーヘッダー（PPTの帯画像をそのまま活かす設計） */
+    .album-banner {
+      position: relative;
+      padding: 24px 32px;
+      min-height: 188px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    .album-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+
+    /* パワーポイントの背景画像をそのまま綺麗に見せるため、オーバーレイは最小限のグラデーションに調整 */
+    .album-banner-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* 各テーマ別のバナー配色 & テキスト視認性（PPT画像をそのまま配置した際に文字がくっきり見える調整） */
+    /* 1. Crimson */
+    .theme-crimson .album-banner {
+      background: linear-gradient(110deg, #090304 0%, #2a070b 55%, #5c1018 100%);
+    }
+    .theme-crimson .album-banner-overlay {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.1) 65%, transparent 100%);
+    }
+    .theme-crimson .album-title,
+    .theme-crimson .album-desc {
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    /* 2. Tonal Sprinter */
+    .theme-sprinter .album-banner {
+      background: linear-gradient(110deg, #0f172a 0%, #1e1b4b 50%, #4c1d95 100%);
+    }
+    .theme-sprinter .album-banner-overlay {
+      background: linear-gradient(90deg, rgba(10, 15, 30, 0.35) 0%, rgba(10, 15, 30, 0.08) 65%, transparent 100%);
+    }
+    .theme-sprinter .album-title,
+    .theme-sprinter .album-desc {
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    /* 3. Sinfonia（白抜き文字・視認性確保のため暗めのドロップシャドウを付与） */
+    .theme-sinfonia .album-banner {
+      background: linear-gradient(110deg, #e0f2fe 0%, #bae6fd 50%, #e0e7ff 100%);
+    }
+    .theme-sinfonia .album-banner-overlay {
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.1) 65%, transparent 100%);
+    }
+    .theme-sinfonia .album-title,
+    .theme-sinfonia .album-desc {
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    /* 4. Cosmos */
+    .theme-cosmos .album-banner {
+      background: linear-gradient(110deg, #090a1a 0%, #1e1538 55%, #3b2654 100%);
+    }
+    .theme-cosmos .album-banner-overlay {
+      background: linear-gradient(90deg, rgba(5, 6, 20, 0.35) 0%, rgba(5, 6, 20, 0.08) 65%, transparent 100%);
+    }
+    .theme-cosmos .album-title,
+    .theme-cosmos .album-desc {
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    /* 5. Monologue */
+    .theme-monologue .album-banner {
+      background: linear-gradient(110deg, #1e293b 0%, #334155 55%, #785549 100%);
+    }
+    .theme-monologue .album-banner-overlay {
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.08) 65%, transparent 100%);
+    }
+    .theme-monologue .album-title,
+    .theme-monologue .album-desc {
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    /* 6. Cinematique */
+    .theme-cinematique .album-banner {
+      background: linear-gradient(110deg, #0f172a 0%, #1e293b 60%, #3f3832 100%);
+    }
+    .theme-cinematique .album-banner-overlay {
+      background: linear-gradient(90deg, rgba(8, 12, 24, 0.56) 0%, rgba(10, 15, 28, 0.22) 65%, transparent 100%);
+    }
+    .theme-cinematique .album-title,
+    .theme-cinematique .album-desc {
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+    .theme-cinematique .album-title,
+    .theme-cinematique .album-desc {
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    /* 正方形ジャケットアートワーク（PPTのジャケット画像をそのまま配置） */
+    .album-cover-wrap {
+      position: relative;
+      z-index: 3;
+      flex-shrink: 0;
+      width: 144px;
+      height: 144px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: transparent;
+    }
+
+    .album-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* アルバムタイトル・サブタイトルテキスト */
+    .album-meta {
+      position: relative;
+      z-index: 3;
+      flex: 1;
+    }
+
+    .album-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+      line-height: 1.25;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .album-desc {
+      font-size: 0.98rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    /* 埋め込みプレイヤー（embed player）配置エリア：黒プレイヤーと馴染むダーク＆クールな仕上げ */
+    .embed-player-section {
+      padding: 20px 28px 24px;
+      background: linear-gradient(180deg, #161b28 0%, #0f131d 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .embed-player-section iframe {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      display: block;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .embed-player-slot {
+      width: 100%;
+      min-height: 140px;
+      border-radius: 10px;
+      background-color: #181f2e;
+      border: 1px dashed #334155;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: #94a3b8;
+      font-size: 0.875rem;
+    }
+
+    .embed-player-slot iframe {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .embed-placeholder-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      background: #1e293b;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .embed-placeholder-hint {
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    /* フッター */
+    .portal-footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* 画面右下の「▲ TOP」へ戻る固定ボタン（純粋CSS） */
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 9999px;
+      background-color: rgba(22, 29, 44, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .back-to-top:hover {
+      background-color: #26334d;
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       レスポンシブ対応（スマートフォン・タブレット）
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 20px;
+        gap: 16px;
+      }
+
+      .artist-avatar-wrap {
+        width: 116px;
+        height: 116px;
+      }
+
+      .hero-title {
+        font-size: 1.55rem;
+      }
+
+      .album-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px;
+        gap: 16px;
+      }
+
+      .album-cover-wrap {
+        width: 132px;
+        height: 132px;
+      }
+
+      .album-title {
+        font-size: 1.45rem;
+      }
+
+      .album-desc {
+        font-size: 0.95rem;
+      }
+
+      .embed-player-section {
+        padding: 16px;
+      }
+
+      .quick-nav {
+        gap: 8px;
+        padding: 12px;
+      }
+
+      .quick-nav-link {
+        font-size: 0.78rem;
+        padding: 6px 12px;
+      }
+
+      .back-to-top {
+        right: 14px;
+        bottom: 14px;
+        padding: 8px 14px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <div class="portal-wrapper">
+
+    <!-- ========================================================================
+         1. アーティスト・ヘッダーセクション
+         ======================================================================== -->
+    <header class="hero-header">
+      <!-- 水面の背景画像（images/header-water.jpg を配置すると表示されます） -->
+      <img
+        src="images/header-water.jpg"
+        alt="水面背景"
+        class="hero-bg-image"
+      >
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <!-- ▼ トップバナーの丸枠画像（images/avatar.jpg を任意の画像ファイル名に変更して使用できます） -->
+        <div class="artist-avatar-wrap">
+          <img
+            src="images/avatar.jpg"
+            alt="笹塚 大吉"
+            class="artist-avatar"
+          >
+        </div>
+
+        <!-- サイトタイトル -->
+        <div class="hero-title-group">
+          <p class="hero-subtitle">Music Streaming Portal</p>
+          <h1 class="hero-title">笹塚 大吉　ギャラリー</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- クイックジャンプ目次（各セットへスムーズスクロール） -->
+    <nav class="quick-nav" aria-label="アルバム一覧メニュー">
+      <a href="#sprinter" class="quick-nav-link">
+        <span class="quick-nav-dot" style="background-color: #ec4899;"></span>
+        Tonal Sprinter
+      </a>
+      <a href="#crimson" class="quick-nav-link">
+        <span class="quick-nav-dot" style="background-color: #ef4444;"></span>
+        Crimson
+      </a>
+      <a href="#sinfonia" class="quick-nav-link">
+        <span class="quick-nav-dot" style="background-color: #38bdf8;"></span>
+        Sinfonia
+      </a>
+      <a href="#cosmos" class="quick-nav-link">
+        <span class="quick-nav-dot" style="background-color: #a855f7;"></span>
+        Cosmos
+      </a>
+      <a href="#monologue" class="quick-nav-link">
+        <span class="quick-nav-dot" style="background-color: #f59e0b;"></span>
+        Monologue
+      </a>
+      <a href="#cinematique" class="quick-nav-link">
+        <span class="quick-nav-dot" style="background-color: #94a3b8;"></span>
+        Cinematique
+      </a>
+    </nav>
+
+    <!-- ========================================================================
+         2. アルバム・プレイリスト一覧（全6セット）
+         ======================================================================== -->
+    <main class="albums-list">
+
+      <!-- 1. Tonal Sprinter -->
+      <article id="sprinter" class="album-card theme-sprinter">
+        <div class="album-banner">
+          <!-- ▼ PPTの背景帯画像をそのまま使用（images/sprinter-banner.jpg） -->
+          <img
+            src="images/sprinter-banner.jpg"
+            alt="Tonal Sprinter 背景"
+            class="album-banner-bg"
+          >
+          <div class="album-banner-overlay"></div>
+
+          <!-- ▼ PPTのジャケット画像をそのまま使用（images/sprinter-cover.jpg） -->
+          <div class="album-cover-wrap">
+            <img
+              src="images/sprinter-cover.jpg"
+              alt="Tonal Sprinter ジャケット"
+              class="album-cover"
+            >
+          </div>
+
+          <div class="album-meta">
+            <h2 class="album-title">Tonal Sprinter</h2>
+            <p class="album-desc">～疾走ポップ＆ロック編～</p>
+          </div>
+        </div>
+
+        <div class="embed-player-section">
+          <!-- embed player -->
+          <!-- ▼ ここに hearthis.at などの <iframe> 埋め込みコードを貼り付けてください ▼ -->
+          <iframe scrolling="no" style="border: 0; border-radius: 10px;" id="hearthis_at_set_568088" width="100%" height="350" src="https://app.hearthis.at/set/568088/embed/W2rHO/?style=2&block_size=2&block_space=1" allow="autoplay; web-share; clipboard-write"></iframe>
+        </div>
+      </article>
+
+      <!-- 2. Crimson -->
+      <article id="crimson" class="album-card theme-crimson">
+        <div class="album-banner">
+          <!-- ▼ PPTの背景帯画像をそのまま使用（images/crimson-banner.jpg） -->
+          <img
+            src="images/crimson-banner.jpg"
+            alt="Crimson 背景"
+            class="album-banner-bg"
+          >
+          <div class="album-banner-overlay"></div>
+
+          <!-- ▼ PPTのジャケット画像をそのまま使用（images/crimson-cover.jpg） -->
+          <div class="album-cover-wrap">
+            <img
+              src="images/crimson-cover.jpg"
+              alt="Crimson ジャケット"
+              class="album-cover"
+            >
+          </div>
+
+          <div class="album-meta">
+            <h2 class="album-title">Crimson</h2>
+            <p class="album-desc">～ハードロック＆ソリッド・ギター編～</p>
+          </div>
+        </div>
+
+        <div class="embed-player-section">
+          <!-- embed player -->
+          <!-- ▼ ここに hearthis.at などの <iframe> 埋め込みコードを貼り付けてください ▼ -->
+          <iframe scrolling="no" style="border: 0; border-radius: 10px;" id="hearthis_at_set_568089" width="100%" height="350" src="https://app.hearthis.at/set/568089/embed/xW5V6/?style=2&block_size=2&block_space=1" allow="autoplay; web-share; clipboard-write"></iframe>
+        </div>
+      </article>
+
+      <!-- 3. Sinfonia -->
+      <article id="sinfonia" class="album-card theme-sinfonia">
+        <div class="album-banner">
+          <!-- ▼ PPTの背景帯画像をそのまま使用（images/sinfonia-banner.jpg） -->
+          <img
+            src="images/sinfonia-banner.jpg"
+            alt="Sinfonia 背景"
+            class="album-banner-bg"
+            loading="lazy"
+          >
+          <div class="album-banner-overlay"></div>
+
+          <!-- ▼ PPTのジャケット画像をそのまま使用（images/sinfonia-cover.jpg） -->
+          <div class="album-cover-wrap">
+            <img
+              src="images/sinfonia-cover.jpg"
+              alt="Sinfonia ジャケット"
+              class="album-cover"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="album-meta">
+            <h2 class="album-title">Sinfonia</h2>
+            <p class="album-desc">～ドラマチック展開＆シンフォニック・ロック編～</p>
+          </div>
+        </div>
+
+        <div class="embed-player-section">
+          <!-- embed player -->
+          <iframe loading="lazy" scrolling="no" style="border: 0; border-radius: 10px;" id="hearthis_at_set_568090" width="100%" height="350" src="https://app.hearthis.at/set/568090/embed/8uvFU/?style=2&block_size=2&block_space=1" allow="autoplay; web-share; clipboard-write"></iframe>
+        </div>
+      </article>
+
+      <!-- 4. Cosmos -->
+      <article id="cosmos" class="album-card theme-cosmos">
+        <div class="album-banner">
+          <!-- ▼ PPTの背景帯画像をそのまま使用（images/cosmos-banner.jpg） -->
+          <img
+            src="images/cosmos-banner.jpg"
+            alt="Cosmos 背景"
+            class="album-banner-bg"
+            loading="lazy"
+          >
+          <div class="album-banner-overlay"></div>
+
+          <!-- ▼ PPTのジャケット画像をそのまま使用（images/cosmos-cover.jpg） -->
+          <div class="album-cover-wrap">
+            <img
+              src="images/cosmos-cover.jpg"
+              alt="Cosmos ジャケット"
+              class="album-cover"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="album-meta">
+            <h2 class="album-title">Cosmos</h2>
+            <p class="album-desc">～幻想のシンセ空間＆歌うフレットレスベース編～</p>
+          </div>
+        </div>
+
+        <div class="embed-player-section">
+          <!-- embed player -->
+          <iframe loading="lazy" scrolling="no" style="border: 0; border-radius: 10px;" id="hearthis_at_set_568091" width="100%" height="350" src="https://app.hearthis.at/set/568091/embed/Qj9tN/?style=2&block_size=2&block_space=1" allow="autoplay; web-share; clipboard-write"></iframe>
+        </div>
+      </article>
+
+      <!-- 5. Monologue -->
+      <article id="monologue" class="album-card theme-monologue">
+        <div class="album-banner">
+          <!-- ▼ PPTの背景帯画像をそのまま使用（images/monologue-banner.jpg） -->
+          <img
+            src="images/monologue-banner.jpg"
+            alt="Monologue 背景"
+            class="album-banner-bg"
+            loading="lazy"
+          >
+          <div class="album-banner-overlay"></div>
+
+          <!-- ▼ PPTのジャケット画像をそのまま使用（images/monologue-cover.jpg） -->
+          <div class="album-cover-wrap">
+            <img
+              src="images/monologue-cover.jpg"
+              alt="Monologue ジャケット"
+              class="album-cover"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="album-meta">
+            <h2 class="album-title">Monologue</h2>
+            <p class="album-desc">～スロー＆ドラマチック・ロックバラード編～</p>
+          </div>
+        </div>
+
+        <div class="embed-player-section">
+          <!-- embed player -->
+          <iframe loading="lazy" scrolling="no" style="border: 0; border-radius: 10px;" id="hearthis_at_set_568092" width="100%" height="350" src="https://app.hearthis.at/set/568092/embed/UoaJW/?style=2&block_size=2&block_space=1" allow="autoplay; web-share; clipboard-write"></iframe>
+        </div>
+      </article>
+
+      <!-- 6. Cinematique -->
+      <article id="cinematique" class="album-card theme-cinematique">
+        <div class="album-banner">
+          <!-- ▼ PPTの背景帯画像をそのまま使用（images/cinematique-banner.jpg） -->
+          <img
+            src="images/cinematique-banner.jpg"
+            alt="Cinematique 背景"
+            class="album-banner-bg"
+            loading="lazy"
+          >
+          <div class="album-banner-overlay"></div>
+
+          <!-- ▼ PPTのジャケット画像をそのまま使用（images/cinematique-cover.jpg） -->
+          <div class="album-cover-wrap">
+            <img
+              src="images/cinematique-cover.jpg"
+              alt="Cinematique ジャケット"
+              class="album-cover"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="album-meta">
+            <h2 class="album-title">Cinematique</h2>
+            <p class="album-desc">～インストゥルメンタル BGM編～</p>
+          </div>
+        </div>
+
+        <div class="embed-player-section">
+          <!-- embed player -->
+          <iframe loading="lazy" scrolling="no" style="border: 0; border-radius: 10px;" id="hearthis_at_set_568093" width="100%" height="350" src="https://app.hearthis.at/set/568093/embed/gcUjT/?style=2&block_size=2&block_space=1" allow="autoplay; web-share; clipboard-write"></iframe>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="portal-footer">
+      <p>&copy; Daikichi Sasazuka Gallery. All rights reserved.</p>
+    </footer>
+
+  </div>
+
+  <!-- 画面右下の「▲ TOP」へ戻るボタン -->
+  <a href="#top" class="back-to-top" aria-label="ページの先頭へ戻る">▲ TOP</a>
+
+</body>
+</html>

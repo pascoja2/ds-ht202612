@@ -1,8 +1,8 @@
 export async function onRequest(context) {
   // ★ 1. ここに固定パスワードを設定してください
-  const PASSWORD = "your-password-1234";
+  const PASSWORD = "guest4649";
   // ★ 2. 認証済みとみなす合言葉（任意の英数字に変更してください）
-  const COOKIE_TOKEN = "auth_verified_token_9876";
+  const COOKIE_TOKEN = "auth_verified_token_l8351";
 
   const request = context.request;
   const cookieHeader = request.headers.get("Cookie") || "";

@@ -486,6 +486,69 @@
         padding: 8px 14px;
       }
     }
+
+/* ==========================================================================
+       感想・メッセージ受付セクション（Googleフォーム埋め込み型 / パターンB）
+       ========================================================================== */
+    .feedback-embed-section {
+      margin-top: 40px;
+      padding: 28px 28px 24px;
+      background: linear-gradient(180deg, #161b28 0%, #0f131d 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 2px solid #38bdf8;
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .feedback-embed-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .feedback-embed-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .feedback-embed-desc {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.75;
+    }
+
+    .feedback-embed-note {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .google-form-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .google-form-wrap iframe {
+      width: 100%;
+      height: 920px;
+      border: 0;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .feedback-embed-section {
+        padding: 22px 14px;
+      }
+      .google-form-wrap iframe {
+        height: 960px;
+      }
+    }
   </style>
 </head>
 <body id="top">
@@ -756,7 +819,7 @@
     <h2 class="feedback-embed-title">ご感想・メッセージ</h2>
     <p class="feedback-embed-desc">
       楽曲をお聴きいただきありがとうございます。<br>
-      よそしければ印象に残った曲やご感想など、お聞かせください。
+      よろしければ印象に残った曲やご感想など、お聞かせください。
     </p>
     <p class="feedback-embed-note">※Googleアカウントへのログインは不要です。そのままご記入のうえ「送信」を押してください。</p>
   </div>
